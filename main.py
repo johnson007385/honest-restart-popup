@@ -14,6 +14,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: one line, 1-199 characters, never blank.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 199 and LINE.strip()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
